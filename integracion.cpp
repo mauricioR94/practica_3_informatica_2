@@ -42,7 +42,7 @@ PairLZ78* deserializarLZ78(unsigned char* buffer, int tamBuffer, int& cantidadPa
     for (int i = 0; i < cantidadPares; i++) {
         int index = 0;
 
-        index |= ((int)buffer[pos++] << 24);
+        index |= ((int)buffer[pos++] << 24);//Desplaza 24 bits a la derecha para dejar el byte más significativo al final.
         index |= ((int)buffer[pos++] << 16);
         index |= ((int)buffer[pos++] << 8);
         index |= (int)buffer[pos++];
@@ -164,7 +164,7 @@ void ejecutarIntegracionLZ78() {
 
     escribirArchivoTexto(nombreSalida, textoFinal);
     cout<<"texto original"<<textoOriginal<<endl;
-    //cout<<"texto encriptado"<<textoFinal<<endl;
+    cout<<"texto desencriptado"<<textoFinal<<endl;
 
     if (compararCadenas(textoOriginal, textoFinal)) {
         cout << "\nVerificacion exitosa LZ78" << endl;

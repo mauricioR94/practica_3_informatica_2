@@ -130,6 +130,19 @@ PairLZ78* compressLZ78(const char* texto, int& tamSalida) {
             prefijoActual = 0;
         }
     }
+    // CORRECCION: si queda un prefijo pendiente, emitirlo
+    if (prefijoActual != 0) {
+        if (tamSalida >= capacidadSalida) {
+            crecerSalida(salida, capacidadSalida);
+        }
+
+        salida[tamSalida].index = prefijoActual;
+        salida[tamSalida].c = '\0';
+        tamSalida++;
+    }
+
+    delete[] diccionario;
+    return salida;
 
     delete[] diccionario;
     return salida;
