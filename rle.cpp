@@ -34,9 +34,39 @@ string rleCompressPtr(const char* input) {
             count++;
         } else {
             result += input[i];
-            result += to_string(count);
+            result += to_string(count);//Convierte el número count a texto y lo concatena al resultado.
             count = 1;
         }
     }
     return result;
 }
+
+
+string rleDecompressPtr(const char* input) {
+    string result = "";
+
+    for (int i = 0; input[i] != '\0'; i++) {
+        char charActual = input[i];
+        i++;
+
+        int count = 0;
+
+        // se usa while por so el numero es de dos cifras
+        while (input[i] != '\0' && isdigit(input[i])) {
+            count = count * 10 + (input[i] - '0');  // convertir el char  ----> int
+            i++;
+        }
+
+        for (int j = 0; j < count; j++) {
+            result += charActual;
+        }
+
+        i--;//me devuleve el caracter que aumento en en while para saber si era de dos cifras
+    }
+    return result;
+}
+
+
+
+
+
